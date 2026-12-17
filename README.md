@@ -34,7 +34,7 @@ fidelity.
 | 5 | **Shoulder pitch 15.7 mm further out** in v2's CAD | geometry only | **open**: the arm offset is in the CAD and the replays, not the plant |
 | 6 | **Ankle rod tops are pins** on the robot; the twin has balls | pins bind ankle roll at about ±8° | **open**: fit rod-end ball joints, or train with an 8° roll clamp (branch `dropbear-brief/sim2real-hardening`, untested in Isaac) |
 | 7 | **Hip pitch range**: the simulator stops at +30°, the CAD's real stop is +46° (and -50°) | dropbear_cad `mount_boost.py` stops | **open**: widen the sim limit |
-| 8 | **Mass**: CAD 56.2 kg (59.6 kg on v2 with the motor swaps); estimated 60-65 kg real | at 65 kg the walker survives the hardest shoves 38 % of the time vs 60 % | **open**: weigh the robot |
+| 8 | **Mass**: CAD 56.2 kg (59.5 kg on v2 with the motor swaps); estimated 60-65 kg real | at 65 kg the walker survives the hardest shoves 38 % of the time vs 60 % | **open**: weigh the robot |
 | 9 | **Motor data** are datasheet values: no measured torque curve, friction, backlash or delay | none measured | **open**: [actuator-testbench](https://github.com/Hyperspawn/actuator-testbench) `procedures/TWIN.md` + `tools/fit_twin.py` |
 | 10 | **Motor firmware**: the ESP32 sketch wrote the comms-timeout value to the wrong bytes (timeout protection off); the 20 ms target ramp must run on the robot | code review | **open** before powering the legs (dropbear-wbc HANDOFF) |
 | 11 | **CAN timing**: 8 MHz MCP2515 at 1 Mbit/s is out of spec | robit-man's audit, live run did not pass the gate | **open**: 16 MHz clock ([actuator-testbench](https://github.com/Hyperspawn/actuator-testbench/blob/main/procedures/CAN_BUS.md)) |
